@@ -1,0 +1,4 @@
+.sfdx/
+.sf/
+*.log
+.DS_Store

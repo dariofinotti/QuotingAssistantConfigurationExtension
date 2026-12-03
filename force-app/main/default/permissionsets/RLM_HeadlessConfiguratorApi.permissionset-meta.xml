@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>RLM_AI_BundleConfiguratorService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>RLM_AI_BundleConfiguratorSelector</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>RLM_AI_ConfiguratorApiClient</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Product Configurator API User permission and access to the bundle configurator classes and the RLM_ConfiguratorApi credential. Assign to the agent user and the Named Credential integration user.</description>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>RLM_ConfiguratorApi_EC-RLM_ConfiguratorApi</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>RLM Headless Configurator API</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>HeadlessConfiguratorUser</name>
+    </userPermissions>
+</PermissionSet>

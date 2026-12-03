@@ -1,0 +1,6 @@
+{
+  "packageDirectories": [{ "path": "force-app", "default": true }],
+  "name": "quoting-assistant-configuration-extension",
+  "namespace": "",
+  "sourceApiVersion": "67.0"
+}
