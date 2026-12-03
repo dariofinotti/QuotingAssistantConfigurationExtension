@@ -1336,7 +1336,11 @@ subagent ProductConfiguration:
 
     reasoning:
         instructions: ->
+            if @variables.currentObjectApiName == "QuoteLineItem" and @variables.currentRecordId != "":
+                set @variables.lastQuoteLineItemId = @variables.currentRecordId
+
             | Configure a product on a quote line. This is the least deterministic step, so follow a strict order.
+              Resolved quote line for attribute actions: "{!@variables.lastQuoteLineItemId}" ({!@variables.lastQuoteLineProductName}). The attribute actions receive this line automatically; you never type a quote line Id. If it is empty or belongs to a different product than the one the user named, call Get_QuoteLineItem_from_Quote first.
               0. Bundle components — check this FIRST. If the user wants to add, select, include, remove, deselect or swap a COMPONENT (a product) inside an existing bundle on the quote ("add Software Maintenance to the Complete Solution bundle"), this is NOT an attribute request: do NOT call Get_Product_Attribute_Options, Get_Quote_Line_Attributes, Configure_Product_Attributes or Get_QuoteLineItem_from_Quote, and skip steps 1-4. Call Configure_Bundle_Components ONCE, passing only names and the quote Id you already hold (activeQuoteId, or currentRecordId on a Quote page):
                  - quoteId: the 0Q0 quote Id.
                  - bundleProductName: the bundle's name as the user said it (e.g. QuantumBit Complete Solution). Leave blank only if the user named no bundle.
@@ -1361,15 +1365,15 @@ subagent ProductConfiguration:
                 set @variables.lastQuoteLineItemId = @outputs.quoteLineItemId
                 set @variables.lastQuoteLineProductName = @outputs.productNameFound
             Get_Quote_Line_Attributes: @actions.Get_Quote_Line_Attributes
-                with quoteLineItemId=...
+                with quoteLineItemId = @variables.lastQuoteLineItemId
             Get_Product_Attribute_Options: @actions.Get_Product_Attribute_Options
-                with quoteLineItemId=...
+                with quoteLineItemId = @variables.lastQuoteLineItemId
             Configure_Product_Attributes: @actions.Configure_Product_Attributes
-                with quoteLineItemId=...
+                with quoteLineItemId = @variables.lastQuoteLineItemId
                 with quoteId=...
                 with attributeSelectionsJson=...
             Confirm_Product_Configuration_Summary: @actions.Confirm_Product_Configuration_Summary
-                with quoteLineItemId=...
+                with quoteLineItemId = @variables.lastQuoteLineItemId
                 with quoteId=...
             Configure_Bundle_Components: @actions.Configure_Bundle_Components
                 with quoteId=...
